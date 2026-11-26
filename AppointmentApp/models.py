@@ -33,13 +33,18 @@ class Appointment(models.Model):
         "AccountApp.Patient", on_delete=models.CASCADE
     )
 
+    def __str__(self):
+        if self.appointment_date:
+            date = timezone.localtime(self.appointment_date).strftime("%d/%m/%Y %H:%M")
+        else:
+            date = "?"
+        return f"{self.patient} - Dr {self.doctor} - {date}"
+
     def clean(self):
         super().clean()
         if self.appointment_date is None:
             return
-        # Création → la date est forcément "nouvelle"
         date_changed = True
-        # Modification → on compare avec la date enregistrée en base
         if not self._state.adding:
             old_date = Appointment.objects.filter(
                 pk=self.pk

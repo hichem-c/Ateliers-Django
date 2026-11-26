@@ -15,8 +15,11 @@ class Specialty(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        verbose_name = "Spécialité"
+        verbose_name_plural = "Spécialités"
 
-# Validateur réutilisable : 8 chiffres exactement
+
 phone_validator = RegexValidator(
     regex=r"^\d{8}$",
     message="Le téléphone doit contenir 8 chiffres."
@@ -36,8 +39,11 @@ class Doctor(User):
     def __str__(self):
         return self.get_full_name() or self.username
 
+    class Meta:
+        verbose_name = "Médecin"
+        verbose_name_plural = "Médecins"
 
-# Validateur de date de naissance
+
 def validate_past_date(value):
     if value >= timezone.localdate():
         raise ValidationError(
@@ -61,3 +67,7 @@ class Patient(User):
 
     def __str__(self):
         return self.get_full_name() or self.username
+
+    class Meta:
+        verbose_name = "Patient"
+        verbose_name_plural = "Patients"
