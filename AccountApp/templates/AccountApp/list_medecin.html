@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Médecins{% endblock %}
+{% block content %}
+<h1>Liste des médecins</h1>
+<table>
+    <tr><th>Username</th><th>Nom</th><th>N° d'inscription</th><th>Spécialités</th><th></th></tr>
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.username }}</td>
+        <td>Dr {{ doctor.last_name|upper }} {{ doctor.first_name|capfirst }}</td>
+        <td>{{ doctor.license_number }}</td>
+        <td>
+            {% for s in doctor.specialties.all %}
+                {{ s.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                <em>Aucune spécialité</em>
+            {% endfor %}
+        </td>
+        <td><a href="{% url 'detail_medecin' doctor.id %}">Détails</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Aucun médecin enregistré.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

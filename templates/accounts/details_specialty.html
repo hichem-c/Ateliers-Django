@@ -1,0 +1,7 @@
+<h1>Détails : {{ specialty.name }}</h1>
+<p>Identifiant : {{ specialty.pk }}</p>
+<p>Créée le : {{ specialty.created_at }}</p>
+<p>Modifiée le : {{ specialty.updated_at }}</p>
+<a href="{% url 'listspecialties' %}">
+Retour à la liste
+</a> 

@@ -72,3 +72,6 @@ class AppointmentAdmin(admin.ModelAdmin):
         ("Suivi", {"fields": ("created_at", "updated_at")}),
     )
     actions = [confirm_appointments, cancel_appointments]
+    # --- Pour aller plus loin ---
+    autocomplete_fields = ("doctor", "patient")   # exige search_fields dans DoctorAdmin / PatientAdmin
+    list_per_page = 10

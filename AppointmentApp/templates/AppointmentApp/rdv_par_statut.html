@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Rendez-vous - {{ status_label }}{% endblock %}
+{% block content %}
+<h1>Rendez-vous : {{ status_label }}</h1>
+<p>
+    {% for slug in status_slugs %}
+        <a class="btn btn-outline" href="{% url 'rdv_par_statut' slug %}">{{ slug }}</a>
+    {% endfor %}
+</p>
+<table>
+    <tr><th>Date</th><th>Médecin</th><th>Patient</th><th>Durée</th></tr>
+    {% for rdv in rdvs %}
+    <tr>
+        <td><a href="{{ rdv.get_absolute_url }}">{{ rdv.appointment_date|date:"d/m/Y H:i" }}</a></td>
+        <td>Dr {{ rdv.doctor }}</td>
+        <td>{{ rdv.patient }}</td>
+        <td>{{ rdv.duration_minutes }} min</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Aucun rendez-vous avec ce statut.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
